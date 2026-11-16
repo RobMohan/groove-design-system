@@ -1016,6 +1016,49 @@ Worth knowing when reading the dark cards: the primitive, brand and semantic col
 
 Page after this change: 14 top-level nodes, no overlaps; Color Primitives is now 1,320 x 3,520, and the page is 8,213 tall.
 
+### Dark theme: Brand Text and icon tokens (2026-11-16)
+
+Rob asked for the colors to be adjusted so they work as a dark theme. Before changing anything, the brand colors were measured against the dark surfaces (`#111827` page, `#1f2937` raised). The answer was not "lighten everything":
+
+- As fills with a white label, the existing colors are fine, and lightening them would hurt (white on a lighter red drops from 4.8:1 to about 2.8:1).
+- As text or icons on dark, three fail: Secondary 3.1:1, Destructive 3.7:1 (both under 4.5:1) and Primary 4.3:1 on the raised surface. Positive and Warning pass.
+- Code keeps brand colors identical in light and dark on purpose, so changing the existing tokens would put Figma ahead of the code.
+
+So the change is additive. Five new variables in the Theme collection (Light and Dark modes, WEB code syntax, scopes TEXT_FILL and SHAPE_FILL): `Brand Text/Primary`, `Secondary`, `Destructive`, `Positive`, `Warning`. Light mode aliases the existing `Brand/<Role>/Default`, so light is unchanged. Dark values, measured on page / raised / muted surfaces:
+
+| Token | Dark value | Page | Raised | Muted |
+|---|---|---|---|---|
+| Primary | `#a3b9ed` (alias of Primary/Hover, the same tone as the dark focus ring) | 9.1 | 7.5 | 5.3 |
+| Secondary | `#a78bfa` | 6.5 | 5.4 | 3.8 |
+| Destructive | `#f87171` | 6.4 | 5.3 | 3.7 |
+| Positive | `#4ade80` | 10.2 | 8.4 | 5.9 |
+| Warning | `#fbbf24` | 10.6 | 8.8 | 6.2 |
+
+They are shown in the Theme specimen (a "Brand text and icons (proposed)" group on both cards) and as a last row in each Brand card, so the Light and Dark cards each display their own value. No existing variable, fill or component was changed.
+
+Two honest limits. On the dark Surface/Muted (chips and hover fills), Secondary and Destructive text reach only 3.8:1 and 3.7:1, so they are not safe there. And the Light value of `Brand Text/Primary` is the brand blue at 3.4:1 on white, the same unresolved brand-blue decision as before; it was left alone on purpose.
+
+Code follow-up (not applied, per Rob: Figma first). In `src/styles/global.css`:
+
+```css
+:root {
+  --color-primary-text: 88 138 224;
+  --color-secondary-text: 124 58 237;
+  --color-destructive-text: 220 38 38;
+  --color-positive-text: 22 163 74;
+  --color-warning-text: 217 119 6;
+}
+.dark {
+  --color-primary-text: 163 185 237;
+  --color-secondary-text: 167 139 250;
+  --color-destructive-text: 248 113 113;
+  --color-positive-text: 74 222 128;
+  --color-warning-text: 251 191 36;
+}
+```
+
+In `tailwind.config.js`, add `text: 'rgb(var(--color-<role>-text) / <alpha-value>)'` inside each brand object so `text-destructive-text` and friends exist, then use them where a brand color is currently used as text or an icon (links, error messages, status icons). Filled buttons keep `bg-<role>`.
+
 ### Housekeeping: Components page layout (2026-10-29)
 After Round 33 the Components page was a single row about 81,000px wide (every new section had been appended to the right). Regrouped the 33 sections into six labeled category rows, wrapping at 16,000px (160px gaps): **Actions** (IconButton, Button, Button Group, Link), **Icons**, **Form controls** (the original Form Controls, Text Fields, Selection, Multi Select, Combobox, Number Input, Input Group, Slider, Segmented Control), **Overlays and feedback** (Modal, Drawer, Popover, Menu, Toast, Banner, the original Feedback, Spinner, Skeleton, Empty State), **Data display** (the original Data Display, Avatar, Chip, List, Accordion, Stat Card, Divider, Data Visualization) and **Navigation and compositions** (the original Navigation, Stepper, App Compositions). The page is now about 15,000 by 26,000px. Positions only: nothing inside any section changed. Also found and fixed a loose end from Round 6: the two TextInput review panels had been left at the page root floating over another section; moved into `Text Fields` where they belong. Lesson: always append a new panel to its section explicitly, and place a new section into its category row instead of at the end of the page.
 
