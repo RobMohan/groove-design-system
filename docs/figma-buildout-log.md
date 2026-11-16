@@ -1006,6 +1006,16 @@ Those are decisions about the type system, so they were recorded, not changed.
 
 Final page: 14 top-level nodes in reading order, no overlaps, no generic names.
 
+### Foundations: Dark versions of every specimen (2026-11-16)
+
+Rob asked for dark twins of each specimen, as Theme Tokens already had. Each card was cloned with the Theme collection's Dark mode set explicitly on the clone, so every Surface, Ink and Line binding resolves to its dark value (26 dark cards, all 26 verified to resolve to Dark, which includes the existing Theme one). Cards are named `<Card> / Light` and `<Card> / Dark`, and each band is labeled.
+
+Layout rule: single-card sections (Style Tokens, Type Scale, Number Scale, Radius) show Light and Dark side by side, exactly like Theme Tokens. Multi-card grids (Color Primitives, Brand Tokens, Semantic Color Tokens, Typography Styles) keep their grid and show a Light band with a Dark band directly beneath it, because putting each pair side by side would have made them unscannable.
+
+Worth knowing when reading the dark cards: the primitive, brand and semantic collections are single-mode, so the swatch colors themselves do not change in dark mode. What changes is the surface they sit on, which turns the dark cards into a contrast check. The darkest steps (Gray, Cool Gray and Blue 900 and 950, Black) nearly disappear into the dark surface and are held up only by the Line/Strong outline. That is expected for a ramp, but it is the reason a dark-mode UI should use Theme tokens rather than raw ramp steps.
+
+Page after this change: 14 top-level nodes, no overlaps; Color Primitives is now 1,320 x 3,520, and the page is 8,213 tall.
+
 ### Housekeeping: Components page layout (2026-10-29)
 After Round 33 the Components page was a single row about 81,000px wide (every new section had been appended to the right). Regrouped the 33 sections into six labeled category rows, wrapping at 16,000px (160px gaps): **Actions** (IconButton, Button, Button Group, Link), **Icons**, **Form controls** (the original Form Controls, Text Fields, Selection, Multi Select, Combobox, Number Input, Input Group, Slider, Segmented Control), **Overlays and feedback** (Modal, Drawer, Popover, Menu, Toast, Banner, the original Feedback, Spinner, Skeleton, Empty State), **Data display** (the original Data Display, Avatar, Chip, List, Accordion, Stat Card, Divider, Data Visualization) and **Navigation and compositions** (the original Navigation, Stepper, App Compositions). The page is now about 15,000 by 26,000px. Positions only: nothing inside any section changed. Also found and fixed a loose end from Round 6: the two TextInput review panels had been left at the page root floating over another section; moved into `Text Fields` where they belong. Lesson: always append a new panel to its section explicitly, and place a new section into its category row instead of at the end of the page.
 
