@@ -941,6 +941,21 @@ Rebuilt in place (frame `557:7610`, same position and width, 1800 x 859):
 
 Lesson: a link list that wraps is a layout bug waiting for the next component. One link per line costs vertical space but never breaks, and adding a component is one text node.
 
+### Housekeeping: Foundations page cleanup (2026-11-16)
+
+The Foundations page was the oldest part of the file and had drifted: 18 loose top-level nodes with no order, six ramp frames all named "Color", six unlabeled dots named "501" to "508", a frame named "Frame" that was really the type scale, uneven gaps, and a Color Tokens section 6,633px wide because its six frames sat at irregular offsets.
+
+Done without changing any value, variable binding, text or size:
+
+- **Names (77 layers).** Ramps are `Ramp / Blue` and so on; the dots are `Hue / Blue 500` (they are each ramp's 500 step, matched by hex); token frames are `Tokens / Primary`; the type scale is `Type Scale (base 16, ratio 1.25)` with `Step / 49px` rows; radius swatches are `Radius / XS` to `Full`; theme specimen labels and elevation boxes are `Label / Surface/Page` and `Elevation / 1`. Zero generic layer names remain.
+- **Layout.** Two columns in reading order: color primitives on the left (hue strip, then six ramps at an even 60px gap), and on the right color tokens, typography, spacing and shape, then theme tokens. Row gaps are a consistent 160px. The Color Tokens section is now two even rows at 4,487 x 2,624.
+- **Headings.** Five `Heading / ...` text nodes so the page can be navigated at a glance.
+- **Layers panel.** Order now matches reading order.
+
+Checked afterward: no overlapping top-level nodes, no duplicate names, no children outside the section bounds, and the node count rose from 598 to 603, exactly the five headings.
+
+Left alone on purpose, as design decisions: the ramp and token specimens use Jura for labels while the rest of the file (and the app) uses Inter; the ramp swatches are raw hex rather than bound to the primitives collection; and the six hue dots duplicate the 500 steps in the ramps.
+
 ### Housekeeping: Components page layout (2026-10-29)
 After Round 33 the Components page was a single row about 81,000px wide (every new section had been appended to the right). Regrouped the 33 sections into six labeled category rows, wrapping at 16,000px (160px gaps): **Actions** (IconButton, Button, Button Group, Link), **Icons**, **Form controls** (the original Form Controls, Text Fields, Selection, Multi Select, Combobox, Number Input, Input Group, Slider, Segmented Control), **Overlays and feedback** (Modal, Drawer, Popover, Menu, Toast, Banner, the original Feedback, Spinner, Skeleton, Empty State), **Data display** (the original Data Display, Avatar, Chip, List, Accordion, Stat Card, Divider, Data Visualization) and **Navigation and compositions** (the original Navigation, Stepper, App Compositions). The page is now about 15,000 by 26,000px. Positions only: nothing inside any section changed. Also found and fixed a loose end from Round 6: the two TextInput review panels had been left at the page root floating over another section; moved into `Text Fields` where they belong. Lesson: always append a new panel to its section explicitly, and place a new section into its category row instead of at the end of the page.
 
