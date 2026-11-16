@@ -985,6 +985,27 @@ A systematic check of all 60 Semantic Colors values (10 tokens x 6 modes) found 
 
 Lesson: specimens bound to variables show real data errors, including ones nobody had noticed. That is the point of building them that way, but it also means a specimen can look wrong because the data is wrong. Fix the variable, not the picture.
 
+### Foundations: type, number scale and radius rebuilt in the card format (2026-11-16)
+
+Rob asked for the remaining specimens to match. Four old-format white boxes (Type Scale, Typography Styles, Number Scale, Radius) became Theme-style cards on gray sections, so every group on the page now shares one format.
+
+- **Number Scale**: ten rows from the Primitive collection. Each swatch shows a square of the actual size, and the nine sizes up to 40 are bound to their variables (width and height), so the picture changes if the variable does. FULL (99) is drawn as a circle.
+- **Radius**: six rows from Sizing Tokens. Each swatch's corner radius is bound to its own Radius variable, so the swatch is the token. Detail lines carry the Tailwind class where one exists (`rounded-control`, `rounded-card`, `rounded-modal`, `rounded-pill`); XS and XL have none and say so by omission.
+- **Type Scale**: nine steps at base 16, ratio 1.25, with px and rem and a sample at the real size.
+- **Typography Styles**: two cards (Headings, Text), 24 rows. Each sample is bound to its actual text style (24 of 24 verified), and the detail line reads the style's real font, size and line height from the style rather than from a typed label.
+
+Retired after checking the replacements: the four old specimens. Variables and text styles were not touched. Jura, the only non-Inter font on the page, is gone with them: the page now uses Inter throughout, which closes the open question from the first cleanup.
+
+Because the new Typography cards read their detail from the styles themselves, they expose quirks in the style definitions that the old hand-typed labels hid:
+
+- "Bold" does not mean one weight: H1 / Bold is Inter Black, H4 / Bold and Body / Bold are Semi Bold, Headline / Bold is Medium, H2 / H3 are Bold. H1 / Light is Extra Light.
+- Caption and Footnote are the same size and line height (10 / 11); Footnote renders in capitals.
+- The old specimen had a typo ("Headline Blod"); the new samples are generated from the style name, so it cannot recur.
+
+Those are decisions about the type system, so they were recorded, not changed.
+
+Final page: 14 top-level nodes in reading order, no overlaps, no generic names.
+
 ### Housekeeping: Components page layout (2026-10-29)
 After Round 33 the Components page was a single row about 81,000px wide (every new section had been appended to the right). Regrouped the 33 sections into six labeled category rows, wrapping at 16,000px (160px gaps): **Actions** (IconButton, Button, Button Group, Link), **Icons**, **Form controls** (the original Form Controls, Text Fields, Selection, Multi Select, Combobox, Number Input, Input Group, Slider, Segmented Control), **Overlays and feedback** (Modal, Drawer, Popover, Menu, Toast, Banner, the original Feedback, Spinner, Skeleton, Empty State), **Data display** (the original Data Display, Avatar, Chip, List, Accordion, Stat Card, Divider, Data Visualization) and **Navigation and compositions** (the original Navigation, Stepper, App Compositions). The page is now about 15,000 by 26,000px. Positions only: nothing inside any section changed. Also found and fixed a loose end from Round 6: the two TextInput review panels had been left at the page root floating over another section; moved into `Text Fields` where they belong. Lesson: always append a new panel to its section explicitly, and place a new section into its category row instead of at the end of the page.
 
