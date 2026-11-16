@@ -975,6 +975,16 @@ Lesson: documenting a variable collection as cards bound to the variables themse
 
 Still open: the legacy Semantic Colors and Style Tokens collections are documented but have no code equivalent, and the old Primitive hue ramps (Blue, Purple and so on) still differ from the code's brand colors. That is a decision for Rob, not a cleanup.
 
+### Fix: Grayscale `Text/Label` pointed at a green primitive (2026-11-16)
+
+Rob spotted a green Text/Label in the Grayscale card. The rebuilt specimens did not cause it; they surfaced a data error that the old raw-hex frames had hidden. In the legacy Semantic Colors collection, the GreyScale mode aliased `Text/Label` to `Color/Green/700`. Every other mode points Text/Label at its own hue's 700 step, so the intended value was `Color/Gray/700`.
+
+Checked first: the only things bound to that variable were the six specimen swatches I had just built, with no component or Playground dependents on any page, so changing it could not move anything else. Fixed at the source (the variable's GreyScale value, not the swatch) and updated the card's detail line to match. Rendered afterward: the swatch is now a neutral gray.
+
+A systematic check of all 60 Semantic Colors values (10 tokens x 6 modes) found exactly one other alias off its mode's hue: Primary `Icon/Default` is `Color/Gray/800`. That looks deliberate (a dark icon on a blue surface), so it was left alone.
+
+Lesson: specimens bound to variables show real data errors, including ones nobody had noticed. That is the point of building them that way, but it also means a specimen can look wrong because the data is wrong. Fix the variable, not the picture.
+
 ### Housekeeping: Components page layout (2026-10-29)
 After Round 33 the Components page was a single row about 81,000px wide (every new section had been appended to the right). Regrouped the 33 sections into six labeled category rows, wrapping at 16,000px (160px gaps): **Actions** (IconButton, Button, Button Group, Link), **Icons**, **Form controls** (the original Form Controls, Text Fields, Selection, Multi Select, Combobox, Number Input, Input Group, Slider, Segmented Control), **Overlays and feedback** (Modal, Drawer, Popover, Menu, Toast, Banner, the original Feedback, Spinner, Skeleton, Empty State), **Data display** (the original Data Display, Avatar, Chip, List, Accordion, Stat Card, Divider, Data Visualization) and **Navigation and compositions** (the original Navigation, Stepper, App Compositions). The page is now about 15,000 by 26,000px. Positions only: nothing inside any section changed. Also found and fixed a loose end from Round 6: the two TextInput review panels had been left at the page root floating over another section; moved into `Text Fields` where they belong. Lesson: always append a new panel to its section explicitly, and place a new section into its category row instead of at the end of the page.
 
