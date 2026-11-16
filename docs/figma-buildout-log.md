@@ -956,6 +956,25 @@ Checked afterward: no overlapping top-level nodes, no duplicate names, no childr
 
 Left alone on purpose, as design decisions: the ramp and token specimens use Jura for labels while the rest of the file (and the app) uses Inter; the ramp swatches are raw hex rather than bound to the primitives collection; and the six hue dots duplicate the 500 steps in the ramps.
 
+### Foundations: primitives and color tokens rebuilt in the Theme Tokens format (2026-11-16)
+
+Rob liked how the Theme Tokens specimen reads and asked for the same treatment for the rest of the color documentation. The old specimens were static frames: raw hex fills, Jura labels, six ramps named "Color", and a Color Tokens section whose frames sat at irregular offsets. Rebuilt as cards in the Theme recipe: 40px swatch with a Line/Strong outline, bold token name over a muted detail line, Inter throughout, Surface/Page card with 32px padding and a bound radius, gray section backdrop.
+
+What changed, and what each swatch is now bound to:
+
+- **Color Primitives** (1,320 x 1,726): eight cards, one per ramp: Gray, Cool Gray, Blue, Purple, Green, Yellow, Red, Black and White. Every swatch is bound to its Primitive variable, labeled with the variable path and hex; Cool Gray also shows the Tailwind `gray-N` it mirrors.
+- **Brand Tokens** (1,640 x 703): five cards for the Brand collection, all 30 variables, each labeled with the Tailwind class it maps to (`bg-primary-hover`, `bg-primary/10`, `border-primary/30`). New to the page: the old Color Tokens never showed the Brand collection, which is the one components actually use.
+- **Semantic Color Tokens (by mode)**: six cards, one per mode of the Semantic Colors collection. Each card sets that mode explicitly, so the swatches resolve per card, and each row shows the primitive it aliases (`→ Color/Blue/500`).
+- **Style Tokens (Grayscale)**: one card for the 13 Style Tokens, with their aliases.
+
+Retired after the replacements were checked: the six ramp frames, the six hue dots and the old Color Tokens section (13 nodes). The new sections are a superset: they add Cool Gray, Black and White, `Icon/Default` and the Style Tokens' White entry, none of which the old frames showed. Variables themselves were not touched. The deleted frames are recoverable from the file's version history.
+
+The page is now 14 top-level nodes in reading order (headings and sections), no overlaps.
+
+Lesson: documenting a variable collection as cards bound to the variables themselves means the specimen cannot drift from the data. The old frames were raw hex, so they could silently disagree with the variables; the new ones cannot.
+
+Still open: the legacy Semantic Colors and Style Tokens collections are documented but have no code equivalent, and the old Primitive hue ramps (Blue, Purple and so on) still differ from the code's brand colors. That is a decision for Rob, not a cleanup.
+
 ### Housekeeping: Components page layout (2026-10-29)
 After Round 33 the Components page was a single row about 81,000px wide (every new section had been appended to the right). Regrouped the 33 sections into six labeled category rows, wrapping at 16,000px (160px gaps): **Actions** (IconButton, Button, Button Group, Link), **Icons**, **Form controls** (the original Form Controls, Text Fields, Selection, Multi Select, Combobox, Number Input, Input Group, Slider, Segmented Control), **Overlays and feedback** (Modal, Drawer, Popover, Menu, Toast, Banner, the original Feedback, Spinner, Skeleton, Empty State), **Data display** (the original Data Display, Avatar, Chip, List, Accordion, Stat Card, Divider, Data Visualization) and **Navigation and compositions** (the original Navigation, Stepper, App Compositions). The page is now about 15,000 by 26,000px. Positions only: nothing inside any section changed. Also found and fixed a loose end from Round 6: the two TextInput review panels had been left at the page root floating over another section; moved into `Text Fields` where they belong. Lesson: always append a new panel to its section explicitly, and place a new section into its category row instead of at the end of the page.
 
