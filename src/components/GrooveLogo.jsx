@@ -16,7 +16,7 @@ export default function GrooveLogo({ title, className = '' }) {
       <circle cx="320.5" cy="320.5" r="198.5" strokeWidth="30" stroke="white" />
       <path d="M301 321H530" strokeWidth="30" stroke="white" />
       <path d="M425 291L550 291" strokeWidth="30" stroke="#2A3239" />
-      <circle cx="320.5" cy="320.5" r="87.5" fill="#5CD2BC" />
+      <circle cx="320.5" cy="320.5" r="87.5" fill="#6EE7B7" />
       <circle cx="321" cy="321" r="15" fill="#2A3239" />
     </svg>
   );

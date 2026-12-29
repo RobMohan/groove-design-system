@@ -159,14 +159,14 @@ export default function DocsLayout({ children }) {
       >
         <div className="p-6">
           {/* Header with theme toggle + Close Button */}
-          <div className="flex items-start justify-between gap-2 mb-8">
-            <Link to="/" className="flex-1" onClick={closeOnMobile}>
+          <div className="relative mb-8">
+            <Link to="/" className="block" onClick={closeOnMobile}>
               <GrooveLogo className="w-14 h-14 mb-3" />
-              <h1 className="text-2xl font-bold mb-1 text-ink">Groove Design System</h1>
+              <h1 className="text-lg font-bold mb-1 text-ink whitespace-nowrap">Groove Design System</h1>
               <p className="text-sm text-ink-muted">Component Documentation</p>
             </Link>
 
-            <div className="flex items-center gap-1 shrink-0">
+            <div className="absolute top-0 right-0 flex items-center gap-1">
               {/* Theme toggle */}
               <button
                 onClick={toggleTheme}
