@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Moon, Sun } from 'lucide-react';
+import GrooveLogo from '../components/GrooveLogo';
 
 const gettingStartedItems = [
   { path: '/overview', label: 'Overview' },
@@ -160,6 +161,7 @@ export default function DocsLayout({ children }) {
           {/* Header with theme toggle + Close Button */}
           <div className="flex items-start justify-between gap-2 mb-8">
             <Link to="/" className="flex-1" onClick={closeOnMobile}>
+              <GrooveLogo className="w-14 h-14 mb-3" />
               <h1 className="text-2xl font-bold mb-1 text-ink">Groove Design System</h1>
               <p className="text-sm text-ink-muted">Component Documentation</p>
             </Link>
