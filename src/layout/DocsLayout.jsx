@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Moon, Sun } from 'lucide-react';
+import { ChevronDown, Menu, X, Moon, Sun } from 'lucide-react';
 import GrooveLogo from '../components/GrooveLogo';
 
 const gettingStartedItems = [
+  { path: '/', label: 'Home' },
   { path: '/overview', label: 'Overview' },
   { path: '/installation', label: 'Installation' },
   { path: '/theming', label: 'Theming' },
@@ -78,6 +79,69 @@ const resourceItems = [
   { path: '/changelog', label: 'Changelog' },
 ];
 
+const navSections = [
+  { id: 'getting-started', title: 'Getting Started', items: gettingStartedItems },
+  { id: 'foundations', title: 'Design Foundations', items: foundationItems },
+  { id: 'components', title: 'Components', items: componentItems },
+  { id: 'resources', title: 'Resources', items: resourceItems },
+];
+
+const COLLAPSED_KEY = 'groove-nav-collapsed';
+
+const readCollapsed = () => {
+  try {
+    const saved = JSON.parse(localStorage.getItem(COLLAPSED_KEY));
+    return Array.isArray(saved) ? saved : [];
+  } catch {
+    return [];
+  }
+};
+
+// Whole path segments only, so /button-group does not also mark /button as current.
+const isActive = (pathname, path) => pathname === path || (path !== '/' && pathname.startsWith(`${path}/`));
+
+function NavLink({ path, label, active, onClick }) {
+  return (
+    <Link
+      to={path}
+      onClick={onClick}
+      aria-current={active ? 'page' : undefined}
+      className={`flex items-center justify-start w-full px-4 py-2.5 rounded-lg transition-colors ${
+        active ? 'bg-primary text-white' : 'text-ink-muted hover:bg-surface-muted'
+      }`}
+    >
+      <span className="font-medium">{label}</span>
+    </Link>
+  );
+}
+
+function NavSection({ id, title, items, pathname, collapsed, onToggle, onNavigate }) {
+  const listId = `nav-section-${id}`;
+  return (
+    <div>
+      <button
+        type="button"
+        onClick={() => onToggle(id)}
+        aria-expanded={!collapsed}
+        aria-controls={listId}
+        className="flex items-center justify-between w-full px-4 py-2 mb-1 rounded-lg text-xs font-semibold text-ink-subtle uppercase tracking-wider hover:text-ink hover:bg-surface-muted transition-colors"
+      >
+        <span>{title}</span>
+        <ChevronDown
+          size={16}
+          aria-hidden="true"
+          className={`shrink-0 transition-transform motion-reduce:transition-none ${collapsed ? '-rotate-90' : ''}`}
+        />
+      </button>
+      <div id={listId} hidden={collapsed}>
+        {items.map((item) => (
+          <NavLink key={item.path} {...item} active={isActive(pathname, item.path)} onClick={onNavigate} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function DocsLayout({ children }) {
   const location = useLocation();
   const [isOpen, setIsOpen] = useState(true);
@@ -100,35 +164,22 @@ export default function DocsLayout({ children }) {
     return () => window.removeEventListener('groove:toggle-theme', toggleTheme);
   }, []);
 
-  const isActive = (path) => {
-    if (path === '/') return location.pathname === '/';
-    return location.pathname.startsWith(path);
-  };
+  const [collapsed, setCollapsed] = useState(readCollapsed);
+
+  useEffect(() => {
+    localStorage.setItem(COLLAPSED_KEY, JSON.stringify(collapsed));
+  }, [collapsed]);
+
+  // Arriving on a page opens its section, so the current link is never hidden.
+  useEffect(() => {
+    const current = navSections.find(({ items }) => items.some((item) => isActive(location.pathname, item.path)));
+    if (current) setCollapsed((ids) => ids.filter((id) => id !== current.id));
+  }, [location.pathname]);
+
+  const toggleSection = (id) =>
+    setCollapsed((ids) => (ids.includes(id) ? ids.filter((other) => other !== id) : [...ids, id]));
 
   const closeOnMobile = () => window.innerWidth < 1024 && setIsOpen(false);
-
-  const NavLink = ({ path, label }) => (
-    <Link
-      to={path}
-      onClick={closeOnMobile}
-      className={`flex items-center justify-start w-full px-4 py-2.5 rounded-lg transition-colors ${
-        isActive(path) ? 'bg-primary text-white' : 'text-ink-muted hover:bg-surface-muted'
-      }`}
-    >
-      <span className="font-medium">{label}</span>
-    </Link>
-  );
-
-  const NavSection = ({ title, items }) => (
-    <div>
-      <div className="text-xs font-semibold text-ink-subtle uppercase tracking-wider mb-2 px-4">
-        {title}
-      </div>
-      {items.map((item) => (
-        <NavLink key={item.path} path={item.path} label={item.label} />
-      ))}
-    </div>
-  );
 
   return (
     <div className="min-h-screen bg-surface">
@@ -143,6 +194,16 @@ export default function DocsLayout({ children }) {
         </button>
       )}
 
+      {/* Theme toggle - Top right of page, under the mobile overlay */}
+      <button
+        onClick={toggleTheme}
+        className="fixed top-4 right-4 z-20 p-2 bg-surface-raised text-ink rounded-lg shadow-elevation-2 hover:bg-surface-muted transition-colors"
+        aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+        title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+      >
+        {theme === 'dark' ? <Sun size={24} /> : <Moon size={24} />}
+      </button>
+
       {/* Sidebar Overlay for mobile */}
       {isOpen && (
         <div
@@ -153,55 +214,42 @@ export default function DocsLayout({ children }) {
 
       {/* Left Sidebar Navigation */}
       <div
-        className={`fixed left-0 top-0 h-full w-64 bg-surface-raised border-r border-line overflow-y-auto z-40 transition-transform duration-300 ${
+        className={`fixed left-0 top-0 h-full w-64 bg-surface-raised border-r border-line flex flex-col z-40 transition-transform duration-300 ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="p-6">
-          {/* Header with theme toggle + Close Button */}
-          <div className="relative mb-8">
+        {/* Header with logo + Close Button - stays put while the nav scrolls */}
+        <div className="shrink-0 px-6 pt-6 pb-4 border-b border-line">
+          <div className="relative">
             <Link to="/" className="block text-center" onClick={closeOnMobile}>
               <GrooveLogo className="w-14 h-14 mx-auto mb-3" />
               <h1 className="text-lg font-bold mb-1 text-ink whitespace-nowrap">Groove Design System</h1>
               <p className="text-sm text-ink-muted">Component Documentation</p>
             </Link>
 
-            <div className="absolute top-0 right-0 flex items-center gap-1">
-              {/* Theme toggle */}
-              <button
-                onClick={toggleTheme}
-                className="p-1.5 text-ink-muted hover:text-ink hover:bg-surface-muted rounded-lg transition-colors"
-                aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-                title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              >
-                {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
-              </button>
-
-              {/* Close Button - Top right of panel */}
-              <button
-                onClick={() => setIsOpen(false)}
-                className="p-1 text-ink-muted hover:bg-surface-muted rounded-lg transition-colors"
-                aria-label="Close menu"
-              >
-                <X size={20} />
-              </button>
-            </div>
+            {/* Close Button - Top right of panel */}
+            <button
+              onClick={() => setIsOpen(false)}
+              className="absolute top-0 right-0 p-1 text-ink-muted hover:bg-surface-muted rounded-lg transition-colors"
+              aria-label="Close menu"
+            >
+              <X size={20} />
+            </button>
           </div>
+        </div>
 
-          <nav className="space-y-6">
-            <div>
-              <div className="text-xs font-semibold text-ink-subtle uppercase tracking-wider mb-2 px-4">
-                Getting Started
-              </div>
-              <NavLink path="/" label="Home" />
-              {gettingStartedItems.map((item) => (
-                <NavLink key={item.path} path={item.path} label={item.label} />
-              ))}
-            </div>
-
-            <NavSection title="Design Foundations" items={foundationItems} />
-            <NavSection title="Components" items={componentItems} />
-            <NavSection title="Resources" items={resourceItems} />
+        <div className="flex-1 min-h-0 overflow-y-auto px-6 pt-4 pb-6">
+          <nav aria-label="Documentation" className="space-y-4">
+            {navSections.map((section) => (
+              <NavSection
+                key={section.id}
+                {...section}
+                pathname={location.pathname}
+                collapsed={collapsed.includes(section.id)}
+                onToggle={toggleSection}
+                onNavigate={closeOnMobile}
+              />
+            ))}
           </nav>
 
           <div className="mt-8 pt-8 border-t border-line space-y-3">

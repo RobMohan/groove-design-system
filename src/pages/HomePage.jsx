@@ -40,7 +40,7 @@ export default function HomePage() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16">
           <StatCard value="45" label="Components" />
           <StatCard value="12" label="Foundations" />
-          <StatCard value="259" label="Passing tests" />
+          <StatCard value="263" label="Passing tests" />
           <StatCard value="2" label="Themes (light / dark)" />
         </div>
 
@@ -67,7 +67,7 @@ export default function HomePage() {
 
         {/* Features Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
-          <Card title="Token-driven theming" description="Semantic tokens power a built-in light and dark mode — toggle it from the sidebar.">
+          <Card title="Token-driven theming" description="Semantic tokens power a built-in light and dark mode — toggle it from the top right of any page.">
             <Moon size={28} className="text-primary" />
           </Card>
           <Card title="24 components" description="From buttons and inputs to modals, toasts, menus, and a full data table.">

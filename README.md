@@ -8,7 +8,7 @@ A comprehensive, accessible component library built with React and Tailwind CSS.
 
 ## ✨ Features
 
-- 🎨 **Token-driven theming** — semantic color/typography/spacing/elevation/radius tokens power a built-in light & dark mode (toggle from the sidebar)
+- 🎨 **Token-driven theming** — semantic color/typography/spacing/elevation/radius tokens power a built-in light & dark mode (toggle at the top right of any page)
 - 🧩 **45 components** — from buttons, inputs, and overlays to comboboxes, sliders, date pickers, a command palette, and a full data table
 - 📊 **TanStack data table** — headless sorting, filtering, global search, row selection, column visibility, and pagination, wrapped in the Groove visual style
 - 📚 **Interactive documentation** — a dedicated page with live examples and props tables for every component and foundation
@@ -110,7 +110,7 @@ npm test -- --watch   # watch mode
 npm run test:coverage # coverage report
 ```
 
-Current coverage: **259 tests across 39 suites** — covering every component including the overlays (Popover, Drawer, Command Palette), form controls (Combobox, Multi-Select, Field, Number Input, Slider), and data widgets (Date Picker, File Upload, Stepper, List), plus the accessibility remediation of the original set.
+Current coverage: **263 tests across 40 suites** — covering every component including the overlays (Popover, Drawer, Command Palette), form controls (Combobox, Multi-Select, Field, Number Input, Slider), and data widgets (Date Picker, File Upload, Stepper, List), plus the accessibility remediation of the original set.
 
 ## 🛠️ Built With
 

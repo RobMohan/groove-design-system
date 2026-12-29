@@ -105,7 +105,7 @@ export default function AppShellPage() {
             status and an order list. Click through the sidebar, expand it from the icon rail, press{' '}
             <kbd className="text-xs font-mono border border-line rounded px-1.5 py-0.5">⌘K</kbd> (or{' '}
             <kbd className="text-xs font-mono border border-line rounded px-1.5 py-0.5">Ctrl K</kbd>) to search, and open the
-            account menu. Switch the width to see the compact layout, press Expand to fill the whole browser, and use the theme toggle in the site sidebar to see dark mode.
+            account menu. Switch the width to see the compact layout, press Expand to fill the whole browser, and use the theme toggle at the top right of the page to see dark mode.
           </p>
           <FullscreenFrame
             label="Deep Groove, a record pressing plant app built on App Shell"
