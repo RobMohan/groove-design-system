@@ -160,8 +160,8 @@ export default function DocsLayout({ children }) {
         <div className="p-6">
           {/* Header with theme toggle + Close Button */}
           <div className="relative mb-8">
-            <Link to="/" className="block" onClick={closeOnMobile}>
-              <GrooveLogo className="w-14 h-14 mb-3" />
+            <Link to="/" className="block text-center" onClick={closeOnMobile}>
+              <GrooveLogo className="w-14 h-14 mx-auto mb-3" />
               <h1 className="text-lg font-bold mb-1 text-ink whitespace-nowrap">Groove Design System</h1>
               <p className="text-sm text-ink-muted">Component Documentation</p>
             </Link>
